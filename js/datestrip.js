@@ -1,5 +1,5 @@
 // Home "Important dates" strip from data/dates.js. A row shows Open now (N days left) / In N days / Closed by comparing with the clock,
-// so past dates close by themselves. Tentative rows get a tentative tag.
+// Rows whose date has passed (closed) are hidden, so old dates drop off by themselves. Tentative rows get a tentative tag.
 (function () {
   var t = function (k, v) { return RRB.t(k, v); };
   function d(iso) { return new Date(iso).toLocaleDateString(RRB.locale(), RRB.dtOpts({ day: "numeric", month: "short", year: "numeric" })); }
@@ -22,8 +22,11 @@
     var root = document.getElementById("dates"); if (!root || !RRB.DATES) return;
     var hi = RRB.lang() === "hi";
     root.innerHTML = RRB.DATES.groups.map(function (g) {
+      return { g: g, rows: g.rows.filter(function (r) { return RRB.dateState(r) !== "closed"; }) };
+    }).filter(function (x) { return x.rows.length; }).map(function (x) {
+      var g = x.g;
       return '<div class="card dt-card"><h3>' + RRB.esc(hi ? g.hi : g.en) + ' <span class="muted dt-cen">' + offLink(g.url, RRB.esc(hi && g.cenHi ? g.cenHi : g.cen), t("dt.cenT")) + "</span></h3>" +
-        (g.url ? '<p class="dt-off">' + offLink(g.url, t(g.rows.some(function (r) { return r.status === "official"; }) ? "dt.offNotice" : "dt.offNotices") + " ↗", t("dt.offT")) + "</p>" : "") + "<ul class=\"dt-list\">" + g.rows.map(function (r) {
+        (g.url ? '<p class="dt-off">' + offLink(g.url, t(g.rows.some(function (r) { return r.status === "official"; }) ? "dt.offNotice" : "dt.offNotices") + " ↗", t("dt.offT")) + "</p>" : "") + "<ul class=\"dt-list\">" + x.rows.map(function (r) {
         var st = RRB.dateState(r), when, tag;
         if (!r.end) when = RRB.esc(hi ? r.noteHi : r.noteEn);
         else if (r.start) when = d(r.start) + " – " + d(r.end);

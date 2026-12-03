@@ -21,7 +21,7 @@ RRB.DATES = {
     // When the new CEN comes out, replace these rows with its official dates.
     { exam: "gd", cen: "New recruitment notification awaited", url: "https://rrb.indianrailways.gov.in/", cenHi: "नई भर्ती का नोटिफ़िकेशन जल्द", en: "Group D", hi: "ग्रुप डी", rows: [
       { key: "notice", en: "New Group D (Level 1) notification", hi: "ग्रुप डी (लेवल 1) का नया नोटिफ़िकेशन", status: "tentative",
-        noteEn: "Not announced yet. Expected Nov–Dec 2026.", noteHi: "अभी घोषित नहीं। नवंबर–दिसंबर 2026 में आने की उम्मीद।",
+        noteEn: "Not announced yet. Expected this month (December 2026).", noteHi: "अभी घोषित नहीं। इसी महीने (दिसंबर 2026) आने की उम्मीद।",
         src: "No new Level-1 CEN on RRB websites as of 31.10.2026; expected timing from news reports", srcHi: "31.10.2026 तक RRB वेबसाइट पर लेवल-1 का कोई नया CEN नहीं; समय की उम्मीद खबरों के आधार पर" },
       { key: "apply", en: "Online application", hi: "ऑनलाइन फ़ॉर्म", status: "tentative", noteEn: "Not announced yet.", noteHi: "अभी घोषित नहीं।",
         src: "Will be given in the new CEN", srcHi: "नए CEN में दी जाएगी" },
