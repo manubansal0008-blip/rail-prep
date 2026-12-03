@@ -38,6 +38,7 @@
     var cds = document.getElementById("countdowns");
     cds.innerHTML = "";
     E0.events.forEach(function (ev, i) {
+      if (ev.at && !ev.tentative && new Date(ev.at) <= Date.now()) return; // a date that has passed is not shown
       var hv = H && H.events[i] || ev, c = document.createElement("div");
       c.className = "card fade";
       c.innerHTML = '<span class="cd-label">' + hv.label + "</span>" +
@@ -47,6 +48,7 @@
       var slot = c.querySelector(".slot");
       if (ev.at && !ev.tentative) countdown(slot, ev.at); else slot.innerHTML = '<div class="cd-none">' + hv.note + "</div>"; // no countdown to a date that is not announced
     });
+    var cdH = cds.previousElementSibling; cds.hidden = !cds.children.length; if (cdH) cdH.hidden = cds.hidden;
 
     document.getElementById("facts").innerHTML = E.facts.map(function (f) {
       return "<div><small>" + f[0] + "</small><strong>" + f[1] + "</strong></div>";
