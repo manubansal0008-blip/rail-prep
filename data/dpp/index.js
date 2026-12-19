@@ -1,5 +1,6 @@
 // Days that have a DPP file (data/dpp/YYYY-MM-DD.js), newest first. Daily job: tools/build_dpp.py adds the new day here.
 RRB.DPP_DAYS = [
+"2026-12-19",
 "2026-12-18",
 "2026-12-17",
 "2026-12-16",
