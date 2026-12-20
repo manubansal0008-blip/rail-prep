@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Say the vegetable</title>
+<meta name="claude:search" content="A speaking game for young children: a big vegetable picture appears and the child says its English name into the microphone. A right answer gets a chime and praise like Excellent or Bravo; after three wrong tries the correct name is spoken aloud and the next vegetable appears. Bright garden-green screen with a large picture card, a round microphone button and star score, like a flashcard pronunciation quiz.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#3fa34d,#123a1c);--card:light-dark(#fffaf0,#1d2a20);--ink:light-dark(#1d2b1f,#f3f7ee);--soft:light-dark(#5b6b5d,#b9c8b8);--acc:#ff7a1a;--ok:#22a447;--bad:#e5484d}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;min-height:100vh;background:var(--bg);color:var(--ink);font:17px/1.45 "Baloo 2",system-ui,sans-serif;overflow-x:clip}
+button{font:inherit;cursor:pointer;border:0}
+button:focus-visible{outline:4px solid #fff;outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;max-width:640px;margin:0 auto;padding:14px 16px;color:#fff}
+header h1{margin:0;font-size:clamp(22px,5vw,30px);line-height:1.05;font-weight:800}
+#score{background:rgba(0,0,0,.18);border-radius:99px;padding:4px 14px;font-weight:700;white-space:nowrap}
+main{max-width:640px;margin:0 auto;padding:0 16px 28px}
+.card{background:var(--card);border-radius:28px;padding:18px 18px 22px;text-align:center;box-shadow:0 10px 0 rgba(0,0,0,.15);position:relative;overflow:hidden}
+#count{color:var(--soft);font-size:15px}
+#pic{font-size:clamp(130px,38vw,210px);line-height:1.15;margin:4px 0;user-select:none;display:inline-block}
+#pic.pop{animation:pop .5s}
+#pic.shake{animation:shake .45s}
+@keyframes pop{40%{transform:scale(1.18) rotate(-6deg)}}
+@keyframes shake{20%,60%{transform:translateX(-12px)}40%,80%{transform:translateX(12px)}}
+#name{font-size:clamp(34px,9vw,52px);font-weight:800;line-height:1.05;min-height:1.1em;color:var(--acc)}
+#msg{font-size:20px;font-weight:700;min-height:1.5em;margin:6px 0}
+#msg.cheer{font-size:clamp(34px,9vw,50px);font-weight:800;color:var(--ok);animation:cheer .6s}
+@keyframes cheer{0%{transform:scale(.3)}60%{transform:scale(1.25) rotate(-3deg)}}
+#heard{color:var(--soft);font-size:15px;min-height:1.4em}
+.dots{display:flex;justify-content:center;gap:10px;margin:10px 0 14px}
+.dots i{width:18px;height:18px;border-radius:50%;background:var(--ok);display:block;transition:background .3s}
+.dots i.used{background:var(--bad)}
+#mic{width:112px;height:112px;border-radius:50%;background:var(--acc);color:#fff;font-size:15px;font-weight:800;display:inline-grid;place-items:center;box-shadow:0 7px 0 #c9560a}
+#mic svg{width:44px;height:44px;display:block;margin:0 auto -4px}
+#mic.on{background:var(--bad);box-shadow:0 7px 0 #a02a2e;animation:pulse 1s infinite}
+#mic:disabled{opacity:.45;cursor:default}
+@keyframes pulse{50%{transform:scale(1.07)}}
+.row{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:16px}
+.btn{min-height:48px;padding:6px 20px;border-radius:16px;background:var(--ink);color:var(--card);font-weight:700}
+.ghost{background:transparent;color:var(--soft);text-decoration:underline;min-height:44px}
+#manual{display:none;margin-top:14px;font-size:15px;color:var(--soft)}
+#manual .btn{font-size:17px}
+.yes{background:var(--ok)!important;color:#fff!important}.no{background:var(--bad)!important;color:#fff!important}
+#start,#end{text-align:center;padding:10px 0}
+#start p,#end p{font-size:19px;margin:6px 0 16px}
+.big{font-size:22px;min-height:60px;padding:8px 36px;border-radius:20px;background:var(--acc);color:#fff;box-shadow:0 6px 0 #c9560a}
+.stars{font-size:46px;letter-spacing:4px}
+.fx{position:absolute;font-size:28px;pointer-events:none;animation:fly 1.2s ease-out forwards}
+@keyframes fly{to{transform:translate(var(--x),var(--y)) rotate(200deg);opacity:0}}
+.hide{display:none!important}
+</style>
+<header><h1>Say the vegetable!</h1><div id="score">⭐ 0</div></header>
+<main>
+<div class="card">
+ <section id="start">
+  <div id="pic0" style="font-size:clamp(90px,26vw,150px);line-height:1.2">🥕🍅🥦</div>
+  <p>Tap Start once. Then just look at each picture and say its name in English — no more tapping!</p>
+  <button class="big" id="go">Start game</button>
+ </section>
+ <section id="play" class="hide">
+  <div id="count"></div>
+  <div id="pic"></div>
+  <div id="name"></div>
+  <div id="msg">What is this?</div>
+  <div class="dots"><i></i><i></i><i></i></div>
+  <button id="mic" aria-label="Tap and speak"><span><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 15a3.5 3.5 0 0 0 3.5-3.5v-6a3.5 3.5 0 0 0-7 0v6A3.5 3.5 0 0 0 12 15Zm6-3.5a6 6 0 0 1-12 0H4a8 8 0 0 0 7 7.9V22h2v-2.6a8 8 0 0 0 7-7.9h-2Z"/></svg>Speak</span></button>
+  <div id="heard"></div>
+  <div id="manual">Microphone not available here — grown-up, listen and tap:
+   <div class="row"><button class="btn yes" id="right">✓ Said it right</button><button class="btn no" id="wrong">✗ Not right</button></div>
+  </div>
+  <div class="row"><button class="ghost" id="again">🔊 Ask again</button><button class="ghost" id="skip">Skip ›</button></div>
+ </section>
+ <section id="end" class="hide">
+  <div class="stars" id="stars"></div>
+  <p id="final"></p>
+  <button class="big" id="replay">Play again</button>
+ </section>
+</div>
+</main>
+<script>
+{
+const VEG=[
+ ['🥕','Carrot',['carrot','carrots','carot','carret']],
+ ['🍅','Tomato',['tomato','tomatoes','tamato','tomatto']],
+ ['🥔','Potato',['potato','potatoes','potatos']],
+ ['🧅','Onion',['onion','onions']],
+ ['🥦','Broccoli',['broccoli','brocoli','brocolli']],
+ ['🌽','Corn',['corn','sweet corn','sweetcorn','maize','corns']],
+ ['🥒','Cucumber',['cucumber','cucumbers']],
+ ['🍆','Brinjal',['brinjal','eggplant','egg plant','aubergine','brinjals']],
+ ['🌶️','Chilli',['chilli','chili','chilly','chillies','chilies','green chilli','red chilli','hot pepper','chile']],
+ ['🫑','Capsicum',['capsicum','bell pepper','green pepper','pepper','capsicums']],
+ ['🧄','Garlic',['garlic']],
+ ['🥬','Cabbage',['cabbage','lettuce','spinach','leafy greens','leaves','bok choy','greens']],
+ ['🍄','Mushroom',['mushroom','mushrooms']],
+ ['🫛','Peas',['peas','pea','pea pod','green peas','matar']],
+ ['🫚','Ginger',['ginger']],
+ ['🫘','Beans',['beans','bean','kidney beans']]
+];
+const PRAISE=['Well done!','Super star!','Excellent!','Bravo!','Fantastic!','Awesome!','Very good!','Wow, amazing!','You are a star!'];
+const $=id=>document.getElementById(id);
+let S={order:[],i:0,score:0,tries:0,phase:'start'};
+let tts=null,dict=null,busy=false,listening=false,gotText='',ac=null;
+
+const norm=s=>s.toLowerCase().replace(/[^a-z ]/g,' ').replace(/\s+/g,' ').trim();
+const lev=(a,b)=>{const d=Array.from({length:a.length+1},(_,i)=>[i]);for(let j=1;j<=b.length;j++)d[0][j]=j;for(let i=1;i<=a.length;i++)for(let j=1;j<=b.length;j++)d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(a[i-1]==b[j-1]?0:1));return d[a.length][b.length]};
+function matches(text,ok){
+ const t=' '+norm(text)+' ';if(!t.trim())return false;
+ const words=t.trim().split(' ');
+ return ok.some(o=>{
+  if(t.includes(' '+o+' '))return true;
+  if(o.includes(' '))return false;
+  const tol=o.length>=8?2:o.length>=5?1:0;
+  return tol&&words.some(w=>Math.abs(w.length-o.length)<=tol&&lev(w,o)<=tol);
+ });
+}
+
+function tone(freqs,type='sine',len=.16){
+ try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();ac.resume();
+  freqs.forEach((f,k)=>{const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+k*len;
+   o.type=type;o.frequency.value=f;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.25,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+len*1.6);
+   o.connect(g).connect(ac.destination);o.start(t);o.stop(t+len*1.7)});
+ }catch(e){}
+}
+const chime=()=>tone([523,659,784,1047],'triangle',.12);
+const buzz=()=>tone([220,180],'square',.14);
+// Firecracker: a loud bang, then a shower of crackles.
+function cracker(){
+ try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();ac.resume();
+  const sr=ac.sampleRate,now=ac.currentTime;
+  const comp=ac.createDynamicsCompressor();comp.threshold.value=-10;comp.ratio.value=4;
+  const master=ac.createGain();master.gain.value=1;comp.connect(master).connect(ac.destination);
+  const noise=len=>{const b=ac.createBuffer(1,sr*len|0,sr),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;const n=ac.createBufferSource();n.buffer=b;return n};
+  const pop=(t,len,vol,freq)=>{const n=noise(len),f=ac.createBiquadFilter(),g=ac.createGain();
+   f.type='lowpass';f.frequency.setValueAtTime(freq,t);f.frequency.exponentialRampToValueAtTime(200,t+len);
+   g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.001,t+len);
+   n.connect(f).connect(g).connect(comp);n.start(t);n.stop(t+len)};
+  pop(now,.5,2.5,3000);pop(now+.02,.25,2,8000);
+  for(let k=0;k<26;k++)pop(now+.25+Math.random()*1.1,.03+Math.random()*.05,1.2+Math.random(),6000+Math.random()*6000);
+  tone([784,988,1175,1568],'triangle',.09);
+ }catch(e){}
+}
+
+const local='speechSynthesis' in window;
+let speaking=0,quietUntil=0;
+function say(text,o={}){
+ speaking++;try{rec&&rec.abort()}catch(x){}
+ const p=local?localSay(text,o):tts?tts.speak(text,{language:'en',rate:o.rate||1.05}).catch(()=>{}):Promise.resolve();
+ return p.finally(()=>{speaking--;quietUntil=Date.now()+300;if(want&&!speaking)setTimeout(()=>{if(!speaking&&!listening)try{rec.start()}catch(x){}},250)});
+}
+function localSay(text,o={}){
+ return new Promise(r=>{try{const u=new SpeechSynthesisUtterance(text);u.lang='en-IN';u.rate=o.rate||1;u.pitch=o.pitch||1;u.volume=1;u.onend=r;u.onerror=r;speechSynthesis.cancel();speechSynthesis.speak(u);setTimeout(r,3000)}catch(e){r()}});
+}
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+const upTo=(p,ms)=>Promise.race([p,wait(ms)]);
+let judged=false;
+
+function shuffle(a){a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a}
+function save(){window.claude?.hot?.snapshot?.(()=>S)}
+
+function show(sec){['start','play','end'].forEach(s=>$(s).classList.toggle('hide',s!==sec))}
+function dots(){document.querySelectorAll('.dots i').forEach((d,k)=>d.classList.toggle('used',k<S.tries))}
+function setScore(){$('score').textContent='⭐ '+S.score}
+function lock(v){busy=v;$('mic').disabled=v;$('right').disabled=v;$('wrong').disabled=v}
+
+async function card(){
+ if(S.i>=S.order.length)return finish();
+ S.phase='play';S.tries=0;save();
+ const v=VEG[S.order[S.i]];
+ show('play');$('pic').textContent=v[0];$('name').textContent='';$('heard').textContent='';
+ $('msg').className='';$('msg').textContent='What is this?';$('count').textContent=`Picture ${S.i+1} of ${S.order.length}`;
+ dots();setScore();lock(false);say('What is this?');
+}
+
+async function judge(text){
+ const v=VEG[S.order[S.i]];lock(true);judged=true;
+ if(matches(text,v[2])){
+  S.score++;setScore();const p=PRAISE[Math.random()*PRAISE.length|0];
+  $('name').textContent=v[1];$('msg').textContent=p+' 🎉';$('msg').className='';void $('msg').offsetWidth;$('msg').className='cheer';$('pic').className='';void $('pic').offsetWidth;$('pic').className='pop';
+  burst();cracker();await upTo(say(p.replace('!','!!'),{rate:1.15,pitch:1.6}),1900);$('msg').className='';
+  S.i++;card();
+ }else{
+  S.tries++;dots();buzz();$('pic').className='';void $('pic').offsetWidth;$('pic').className='shake';
+  if(S.tries<3){
+   $('msg').textContent=S.tries==1?'Oops! Try again 🙂':'One more try!';
+   save();await upTo(say('Try again!'),1500);lock(false);
+  }else{
+   $('name').textContent=v[1];$('msg').textContent='It is a '+v[1]+'!';
+   await upTo(say('This is '+v[1]+'. '+v[1]+'!'),2400);
+   S.i++;card();
+  }
+ }
+}
+
+function burst(){
+ const c=document.querySelector('.card');
+ for(let k=0;k<30;k++){const e=document.createElement('span');e.className='fx';e.textContent=['⭐','✨','🎉','🎆','🎇'][k%5];
+  e.style.left='50%';e.style.top='35%';e.style.setProperty('--x',(Math.random()*460-230)+'px');e.style.setProperty('--y',(Math.random()*-300-20)+'px');
+  c.appendChild(e);setTimeout(()=>e.remove(),1300)}
+}
+
+async function finish(){
+ S.phase='end';want=false;try{rec&&rec.stop()}catch(x){}save();show('end');const n=S.order.length,s=S.score;
+ const st=Math.round(s/n*5);$('stars').textContent='⭐'.repeat(st)+'☆'.repeat(5-st);
+ const line=s==n?'Amazing! You named every vegetable!':s>=n*.6?'Great job! You know lots of vegetables.':'Good try! Let\'s play again and learn more.';
+ $('final').textContent=`You said ${s} of ${n} correctly. ${line}`;
+ chime();await say(`You got ${s} out of ${n}. ${line}`);
+}
+
+function newGame(){S={order:shuffle(VEG.map((_,k)=>k)),i:0,score:0,tries:0,phase:'play'};card()}
+
+$('go').onclick=()=>{listen();tone([1],'sine',.01);newGame()};
+$('replay').onclick=()=>{listen();newGame()};
+const stopAll=()=>{want=false;try{rec&&rec.stop()}catch(x){}};
+$('again').onclick=async()=>{if(busy)return;lock(true);await say('What is this?');lock(false)};
+$('skip').onclick=()=>{if(busy)return;S.i++;card()};
+$('right').onclick=()=>!busy&&judge(VEG[S.order[S.i]][2][0]);
+$('wrong').onclick=()=>!busy&&judge('');
+
+// Continuous listening with the browser's own speech engine.
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+let rec=null,want=false;
+const open=()=>S.phase==='play'&&!busy&&!speaking&&Date.now()>quietUntil;
+function setMic(on){listening=on;$('mic').classList.toggle('on',on);$('mic').querySelector('span').lastChild.textContent=on?'Listening…':'Tap me'}
+function listen(){
+ if(!SR){$('manual').style.display='block';$('heard').textContent='Voice needs Chrome (Android/PC) or Safari (iPhone).';return}
+ want=true;
+ if(!rec){
+  rec=new SR();rec.lang='en-IN';rec.continuous=true;rec.interimResults=true;rec.maxAlternatives=5;
+  rec.onstart=()=>setMic(true);
+  rec.onresult=e=>{
+   for(let i=e.resultIndex;i<e.results.length;i++){
+    const r=e.results[i],alts=[...r].map(x=>x.transcript.trim()).filter(Boolean),all=alts.join(' , ');
+    if(!alts.length||!open())continue;
+    $('heard').textContent='I hear: '+alts[0];
+    if(matches(all,VEG[S.order[S.i]][2])){$('heard').textContent='You said: “'+alts[0]+'”';judge(all);return}
+    if(r.isFinal&&norm(alts[0]).length>=2){$('heard').textContent='You said: “'+alts[0]+'”';judge(all);return}
+   }
+  };
+  rec.onerror=e=>{if(e.error==='not-allowed'||e.error==='service-not-allowed'){want=false;$('manual').style.display='block';$('heard').textContent='Please allow the microphone, then tap the orange button.'}};
+  rec.onend=()=>{setMic(false);if(want&&!speaking)setTimeout(()=>{if(!speaking)try{rec.start()}catch(x){}},150)};
+ }
+ try{rec.start()}catch(x){}
+}
+$('mic').onclick=listen;
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&want&&!listening)try{rec.start()}catch(x){}});
+if(!SR)$('manual').style.display='block';
+}
+</script>
+</body>
+</html>
