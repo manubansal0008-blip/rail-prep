@@ -152,9 +152,9 @@ function cracker(){
 const local='speechSynthesis' in window;
 let speaking=0,quietUntil=0;
 function say(text,o={}){
- speaking++;try{rec&&rec.abort()}catch(x){}
+ speaking++;
  const p=local?localSay(text,o):tts?tts.speak(text,{language:'en',rate:o.rate||1.05}).catch(()=>{}):Promise.resolve();
- return p.finally(()=>{speaking--;quietUntil=Date.now()+300;if(want&&!speaking)setTimeout(()=>{if(!speaking&&!listening)try{rec.start()}catch(x){}},250)});
+ return p.finally(()=>{speaking--;quietUntil=Date.now()+700});
 }
 function localSay(text,o={}){
  return new Promise(r=>{try{const u=new SpeechSynthesisUtterance(text);u.lang='en-IN';u.rate=o.rate||1;u.pitch=o.pitch||1;u.volume=1;u.onend=r;u.onerror=r;speechSynthesis.cancel();speechSynthesis.speak(u);setTimeout(r,3000)}catch(e){r()}});
@@ -228,6 +228,9 @@ $('wrong').onclick=()=>!busy&&judge('');
 // Continuous listening with the browser's own speech engine.
 const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
 let rec=null,want=false;
+// Ignore the game's own voice coming back through the mic.
+const ECHO=new Set('what is this try again one more oops very good excellent bravo super well done fantastic awesome wow amazing you are a star wonderful it out of got a the'.split(' '));
+function fresh(t){const prev=S.i>0?VEG[S.order[S.i-1]][2].join(' ').split(' '):[];return norm(t).split(' ').some(w=>w&&!ECHO.has(w)&&!prev.includes(w))}
 const open=()=>S.phase==='play'&&!busy&&!speaking&&Date.now()>quietUntil;
 function setMic(on){listening=on;$('mic').classList.toggle('on',on);$('mic').querySelector('span').lastChild.textContent=on?'Listening…':'Tap me'}
 function listen(){
@@ -239,14 +242,14 @@ function listen(){
   rec.onresult=e=>{
    for(let i=e.resultIndex;i<e.results.length;i++){
     const r=e.results[i],alts=[...r].map(x=>x.transcript.trim()).filter(Boolean),all=alts.join(' , ');
-    if(!alts.length||!open())continue;
+    if(!alts.length||!open()||!fresh(alts[0]))continue;
     $('heard').textContent='I hear: '+alts[0];
     if(matches(all,VEG[S.order[S.i]][2])){$('heard').textContent='You said: “'+alts[0]+'”';judge(all);return}
     if(r.isFinal&&norm(alts[0]).length>=2){$('heard').textContent='You said: “'+alts[0]+'”';judge(all);return}
    }
   };
-  rec.onerror=e=>{if(e.error==='not-allowed'||e.error==='service-not-allowed'){want=false;$('manual').style.display='block';$('heard').textContent='Please allow the microphone, then tap the orange button.'}};
-  rec.onend=()=>{setMic(false);if(want&&!speaking)setTimeout(()=>{if(!speaking)try{rec.start()}catch(x){}},150)};
+  rec.onerror=e=>{if(e.error!=='no-speech'&&e.error!=='aborted')$('heard').textContent='Mic: '+e.error;if(e.error==='not-allowed'||e.error==='service-not-allowed'){want=false;$('manual').style.display='block';$('heard').textContent='Please allow the microphone, then tap the orange button.'}};
+  rec.onend=()=>{setMic(false);if(want)setTimeout(()=>{try{rec.start()}catch(x){$('heard').textContent='Tap the orange button to listen again.'}},100)};
  }
  try{rec.start()}catch(x){}
 }
