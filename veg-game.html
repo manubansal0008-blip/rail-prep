@@ -179,7 +179,7 @@ async function card(){
  const v=VEG[S.order[S.i]];
  show('play');$('pic').textContent=v[0];$('name').textContent='';$('heard').textContent='';
  $('msg').className='';$('msg').textContent='What is this?';$('count').textContent=`Picture ${S.i+1} of ${S.order.length}`;
- dots();setScore();lock(false);say('What is this?');
+ dots();setScore();lock(false);try{rec&&listening&&rec.abort()}catch(x){}say('What is this?');
 }
 
 async function judge(text){
@@ -239,7 +239,7 @@ function listen(){
  if(!SR){$('manual').style.display='block';$('heard').textContent='Voice needs Chrome (Android/PC) or Safari (iPhone).';return}
  want=true;
  if(!rec){
-  rec=new SR();rec.lang='en-IN';rec.continuous=true;rec.interimResults=true;rec.maxAlternatives=5;
+  rec=new SR();rec.lang='en-IN';rec.continuous=false;rec.interimResults=true;rec.maxAlternatives=5;
   rec.onstart=()=>setMic(true);
   rec.onresult=e=>{
    for(let i=e.resultIndex;i<e.results.length;i++){
@@ -251,7 +251,7 @@ function listen(){
    }
   };
   rec.onerror=e=>{if(e.error!=='no-speech'&&e.error!=='aborted')$('heard').textContent='Mic: '+e.error;if(e.error==='not-allowed'||e.error==='service-not-allowed'){want=false;$('manual').style.display='block';$('heard').textContent='Please allow the microphone, then tap the orange button.'}};
-  rec.onend=()=>{setMic(false);if(want)setTimeout(()=>{try{rec.start()}catch(x){$('heard').textContent='Tap the orange button to listen again.'}},100)};
+  rec.onend=()=>{setMic(false);if(want)setTimeout(()=>{try{rec.start()}catch(x){$('heard').textContent='Tap the orange button to listen again.'}},50)};
  }
  try{rec.start()}catch(x){}
 }
