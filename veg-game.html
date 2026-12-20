@@ -114,14 +114,16 @@ let tts=null,dict=null,busy=false,listening=false,gotText='',ac=null;
 
 const norm=s=>s.toLowerCase().replace(/[^a-z ]/g,' ').replace(/\s+/g,' ').trim();
 const lev=(a,b)=>{const d=Array.from({length:a.length+1},(_,i)=>[i]);for(let j=1;j<=b.length;j++)d[0][j]=j;for(let i=1;i<=a.length;i++)for(let j=1;j<=b.length;j++)d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(a[i-1]==b[j-1]?0:1));return d[a.length][b.length]};
+// consonant 'sound' of a word: carrot→krt, tamatar→tmtr
+const skel=w=>w.replace(/ph/g,'f').replace(/c(?=[eiy])/g,'s').replace(/[cq]/g,'k').replace(/z/g,'s').replace(/[aeiouyhw]/g,'').replace(/(.)\1+/g,'$1');
 function matches(text,ok){
  const t=' '+norm(text)+' ';if(!t.trim())return false;
  const words=t.trim().split(' ');
  return ok.some(o=>{
   if(t.includes(' '+o+' '))return true;
   if(o.includes(' '))return false;
-  const tol=o.length>=8?2:o.length>=5?1:0;
-  return tol&&words.some(w=>Math.abs(w.length-o.length)<=tol&&lev(w,o)<=tol);
+  const tol=o.length>=7?2:o.length>=4?1:0,sk=skel(o);
+  return words.some(w=>(tol&&Math.abs(w.length-o.length)<=tol&&lev(w,o)<=tol)||(w.length>=3&&sk.length>=2&&lev(skel(w),sk)<=(sk.length>=4?1:0)))||(tol&&lev(words.join(''),o.replace(/ /g,''))<=tol);
  });
 }
 
@@ -154,9 +156,9 @@ function cracker(){
 const local='speechSynthesis' in window;
 let speaking=0,quietUntil=0;
 function say(text,o={}){
- speaking++;
+ speaking++;if(rec&&listening)try{rec.abort()}catch(x){}
  const p=local?localSay(text,o):tts?tts.speak(text,{language:'en',rate:o.rate||1.05}).catch(()=>{}):Promise.resolve();
- return p.finally(()=>{speaking--;quietUntil=Date.now()+700});
+ return p.finally(()=>{speaking--;quietUntil=Date.now()+500;if(!speaking)setTimeout(resume,350)});
 }
 function localSay(text,o={}){
  return new Promise(r=>{try{const u=new SpeechSynthesisUtterance(text);u.lang='en-IN';u.rate=o.rate||1;u.pitch=o.pitch||1;u.volume=1;u.onend=r;u.onerror=r;speechSynthesis.cancel();speechSynthesis.speak(u);setTimeout(r,3000)}catch(e){r()}});
@@ -179,11 +181,11 @@ async function card(){
  const v=VEG[S.order[S.i]];
  show('play');$('pic').textContent=v[0];$('name').textContent='';$('heard').textContent='';
  $('msg').className='';$('msg').textContent='What is this?';$('count').textContent=`Picture ${S.i+1} of ${S.order.length}`;
- dots();setScore();lock(false);try{rec&&listening&&rec.abort()}catch(x){}say('What is this?');
+ dots();setScore();lock(false);say('What is this?');
 }
 
 async function judge(text){
- const v=VEG[S.order[S.i]];lock(true);judged=true;
+ const v=VEG[S.order[S.i]];lock(true);judged=true;lastJudge=Date.now();
  if(matches(text,v[2])){
   S.score++;setScore();const p=PRAISE[Math.random()*PRAISE.length|0];
   $('name').textContent=v[1];$('msg').textContent=p+' 🎉';$('msg').className='';void $('msg').offsetWidth;$('msg').className='cheer';$('pic').className='';void $('pic').offsetWidth;$('pic').className='pop';
@@ -196,7 +198,7 @@ async function judge(text){
    save();await upTo(say('Try again!'),1500);lock(false);
   }else{
    $('name').textContent=v[1];$('msg').textContent='It is a '+v[1]+'!';
-   await upTo(say('This is '+v[1]+'. '+v[1]+'!'),2400);
+   await say('This is '+v[1]+'. Say, '+v[1]+'!');await wait(2500);
    S.i++;card();
   }
  }
@@ -233,6 +235,8 @@ let rec=null,want=false;
 // Ignore the game's own voice coming back through the mic.
 const ECHO=new Set('what is this try again one more oops very good excellent bravo super well done fantastic awesome wow amazing you are a star wonderful it out of got a the'.split(' '));
 function fresh(t){const prev=S.i>0?VEG[S.order[S.i-1]][2].join(' ').split(' '):[];return norm(t).split(' ').some(w=>w&&!ECHO.has(w)&&!prev.includes(w))}
+let lastJudge=0;
+function resume(){if(want&&!speaking&&!listening)try{rec.start()}catch(x){}}
 const open=()=>S.phase==='play'&&!busy&&!speaking&&Date.now()>quietUntil;
 function setMic(on){listening=on;$('mic').classList.toggle('on',on);$('mic').querySelector('span').lastChild.textContent=on?'Listening…':'Tap me'}
 function listen(){
@@ -247,11 +251,11 @@ function listen(){
     if(!alts.length||!open()||!fresh(alts[0]))continue;
     $('heard').textContent='I hear: '+alts[0];
     if(matches(all,VEG[S.order[S.i]][2])){$('heard').textContent='You said: “'+alts[0]+'”';judge(all);return}
-    if(r.isFinal&&norm(alts[0]).length>=2){$('heard').textContent='You said: “'+alts[0]+'”';judge(all);return}
+    if(r.isFinal&&norm(alts[0]).replace(/ /g,'').length>=3&&Date.now()-lastJudge>1500){$('heard').textContent='You said: “'+alts[0]+'”';judge(all);return}
    }
   };
   rec.onerror=e=>{if(e.error!=='no-speech'&&e.error!=='aborted')$('heard').textContent='Mic: '+e.error;if(e.error==='not-allowed'||e.error==='service-not-allowed'){want=false;$('manual').style.display='block';$('heard').textContent='Please allow the microphone, then tap the orange button.'}};
-  rec.onend=()=>{setMic(false);if(want)setTimeout(()=>{try{rec.start()}catch(x){$('heard').textContent='Tap the orange button to listen again.'}},50)};
+  rec.onend=()=>{setMic(false);if(!speaking)setTimeout(resume,60)};
  }
  try{rec.start()}catch(x){}
 }
