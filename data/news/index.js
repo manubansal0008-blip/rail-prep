@@ -1,5 +1,6 @@
 // Days that have a news file (data/news/YYYY-MM-DD.js), newest first. Daily job: add the new day as the FIRST line below.
 RRB.NEWS_DAYS = [
+"2026-12-28",
 "2026-12-27",
 "2026-12-26",
 "2026-12-25",
