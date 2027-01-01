@@ -1,0 +1,80 @@
+RRB.dppLoaded({
+"date": "2027-01-01",
+"items": [
+{
+ "subject": "maths",
+ "topic": {"en": "Number system (unit digit of a product of powers)", "hi": "संख्या पद्धति (घातों के गुणनफल का इकाई अंक)"},
+ "exams": ["ntpc", "gd"],
+ "label": "Rail Prep practice (PYQ pattern)",
+ "a": 2,
+ "en": {"q": "What is the unit digit of 3⁶⁵ × 6⁵⁹ × 7⁷¹?",
+  "o": ["2", "6", "4", "8"],
+  "e": "Unit digits of powers of 3 repeat in the cycle 3, 9, 7, 1 (length 4): 65 ÷ 4 leaves remainder 1, so 3⁶⁵ ends in 3. Any power of 6 ends in 6. Powers of 7 repeat 7, 9, 3, 1: 71 ÷ 4 leaves remainder 3, so 7⁷¹ ends in 3. Unit digit of the product = unit digit of 3 × 6 × 3 = 54, i.e. 4. Students who take 7⁷¹ as ending in 7 get 3 × 6 × 7 = 126 → 6 (wrong).",
+  "trick": "Divide each power by 4 and use the remainder: 3¹ → 3, 6 → 6, 7³ → 3; then 3 × 6 × 3 = 54 → 4."},
+ "hi": {"q": "3⁶⁵ × 6⁵⁹ × 7⁷¹ का इकाई अंक क्या है?",
+  "o": ["2", "6", "4", "8"],
+  "e": "3 की घातों के इकाई अंक 3, 9, 7, 1 के चक्र (लंबाई 4) में दोहराते हैं: 65 ÷ 4 का शेषफल 1 है, इसलिए 3⁶⁵ का इकाई अंक 3 है। 6 की हर घात का इकाई अंक 6 होता है। 7 की घातें 7, 9, 3, 1 दोहराती हैं: 71 ÷ 4 का शेषफल 3 है, इसलिए 7⁷¹ का इकाई अंक 3 है। गुणनफल का इकाई अंक = 3 × 6 × 3 = 54 का इकाई अंक, यानी 4। जो छात्र 7⁷¹ का इकाई अंक 7 मान लेते हैं, उन्हें 3 × 6 × 7 = 126 → 6 मिलता है (गलत)।",
+  "trick": "हर घात को 4 से भाग देकर शेषफल लें: 3¹ → 3, 6 → 6, 7³ → 3; फिर 3 × 6 × 3 = 54 → 4।"}
+},
+{
+ "subject": "reasoning",
+ "topic": {"en": "Syllogism (All and No statements)", "hi": "न्याय निगमन (सभी और कोई नहीं वाले कथन)"},
+ "exams": ["ntpc", "gd"],
+ "label": "Rail Prep practice (PYQ pattern)",
+ "a": 0,
+ "en": {"q": "Statements: All roses are flowers. No flower is a stone. Conclusions: I. No rose is a stone. II. Some stones are roses. Which conclusion(s) follow?",
+  "o": ["Only conclusion I follows", "Only conclusion II follows", "Both I and II follow", "Neither I nor II follows"],
+  "e": "The circle 'roses' lies fully inside 'flowers', and 'flowers' has nothing in common with 'stones'. So no rose can be a stone: conclusion I follows. Conclusion II says some stones are roses, which is the opposite of I, so it does not follow. Hence only I follows.",
+  "trick": "All A are B + No B is C ⇒ No A is C (always). A 'some' conclusion that contradicts it can never follow."},
+ "hi": {"q": "कथन: सभी गुलाब फूल हैं। कोई फूल पत्थर नहीं है। निष्कर्ष: I. कोई गुलाब पत्थर नहीं है। II. कुछ पत्थर गुलाब हैं। कौन-सा/से निष्कर्ष अनुसरण करता/करते है/हैं?",
+  "o": ["केवल निष्कर्ष I अनुसरण करता है", "केवल निष्कर्ष II अनुसरण करता है", "I और II दोनों अनुसरण करते हैं", "न तो I और न ही II अनुसरण करता है"],
+  "e": "'गुलाब' का वृत्त पूरी तरह 'फूल' के अंदर है, और 'फूल' का 'पत्थर' से कोई भाग साझा नहीं है। इसलिए कोई गुलाब पत्थर नहीं हो सकता: निष्कर्ष I अनुसरण करता है। निष्कर्ष II कहता है कि कुछ पत्थर गुलाब हैं, जो I का उलटा है, इसलिए यह अनुसरण नहीं करता। अतः केवल I अनुसरण करता है।",
+  "trick": "सभी A, B हैं + कोई B, C नहीं है ⇒ कोई A, C नहीं है (हमेशा)। इसके उलट 'कुछ' वाला निष्कर्ष कभी अनुसरण नहीं करता।"}
+},
+{
+ "subject": "science",
+ "topic": {"en": "Chemistry: acids in everyday substances (vinegar)", "hi": "रसायन विज्ञान: रोज़मर्रा की चीज़ों में अम्ल (सिरका)"},
+ "exams": ["ntpc", "gd"],
+ "label": "Rail Prep practice (PYQ pattern)",
+ "a": 3,
+ "en": {"q": "Which acid is present in vinegar?",
+  "o": ["Citric acid", "Lactic acid", "Tartaric acid", "Acetic acid"],
+  "e": "Vinegar is a dilute (about 5–8%) solution of acetic acid (ethanoic acid, CH₃COOH) in water. Citric acid is found in lemons and oranges, lactic acid in curd (sour milk), and tartaric acid in tamarind and grapes.",
+  "trick": "Acetic = 'acetum', Latin for vinegar."},
+ "hi": {"q": "सिरके (vinegar) में कौन-सा अम्ल पाया जाता है?",
+  "o": ["सिट्रिक अम्ल", "लैक्टिक अम्ल", "टार्टरिक अम्ल", "एसिटिक अम्ल"],
+  "e": "सिरका पानी में एसिटिक अम्ल (एथेनॉइक अम्ल, CH₃COOH) का लगभग 5–8% तनु विलयन है। सिट्रिक अम्ल नींबू और संतरे में, लैक्टिक अम्ल दही (खट्टे दूध) में और टार्टरिक अम्ल इमली और अंगूर में पाया जाता है।",
+  "trick": "Acetic शब्द लैटिन 'acetum' से बना है, जिसका अर्थ है सिरका।"}
+},
+{
+ "subject": "history",
+ "topic": {"en": "Freedom struggle: Home Rule Movement (1916)", "hi": "स्वतंत्रता संग्राम: होम रूल आंदोलन (1916)"},
+ "exams": ["ntpc", "gd"],
+ "label": "Rail Prep practice (PYQ pattern)",
+ "a": 1,
+ "en": {"q": "Who founded the Indian Home Rule League at Belgaum in April 1916?",
+  "o": ["Annie Besant", "Bal Gangadhar Tilak", "Lala Lajpat Rai", "Gopal Krishna Gokhale"],
+  "e": "Bal Gangadhar Tilak set up his Home Rule League at Belgaum in April 1916; it worked in Maharashtra (except Bombay city), Karnataka, the Central Provinces and Berar. Annie Besant started the All India Home Rule League separately in September 1916 at Madras (Adyar). Gokhale had died in 1915, and Lajpat Rai set up the Home Rule League of America in New York.",
+  "trick": "Two leagues in 1916: Tilak – April – Belgaum; Besant – September – Madras."},
+ "hi": {"q": "अप्रैल 1916 में बेलगाम में इंडियन होम रूल लीग की स्थापना किसने की?",
+  "o": ["एनी बेसेंट", "बाल गंगाधर तिलक", "लाला लाजपत राय", "गोपाल कृष्ण गोखले"],
+  "e": "बाल गंगाधर तिलक ने अप्रैल 1916 में बेलगाम में अपनी होम रूल लीग बनाई; यह महाराष्ट्र (बंबई शहर को छोड़कर), कर्नाटक, मध्य प्रांत और बरार में काम करती थी। एनी बेसेंट ने अलग से सितंबर 1916 में मद्रास (अड्यार) में ऑल इंडिया होम रूल लीग शुरू की। गोखले का निधन 1915 में हो चुका था, और लाजपत राय ने न्यूयॉर्क में होम रूल लीग ऑफ़ अमेरिका बनाई थी।",
+  "trick": "1916 में दो लीग: तिलक – अप्रैल – बेलगाम; बेसेंट – सितंबर – मद्रास।"}
+},
+{
+ "subject": "geography",
+ "topic": {"en": "India: rivers and islands (Majuli)", "hi": "भारत: नदियाँ और द्वीप (माजुली)"},
+ "exams": ["ntpc", "gd"],
+ "label": "Rail Prep practice (PYQ pattern)",
+ "a": 2,
+ "en": {"q": "Majuli in Assam, one of the largest river islands in the world, is formed by which river?",
+  "o": ["Ganga", "Godavari", "Brahmaputra", "Mahanadi"],
+  "e": "Majuli lies in the Brahmaputra river in Assam (with the Subansiri and its channels on the north side). In 2016 it became India's first island district. The other rivers do not flow through Assam.",
+  "trick": "Assam + river island ⇒ Brahmaputra."},
+ "hi": {"q": "असम में स्थित माजुली, जो दुनिया के सबसे बड़े नदी द्वीपों में से एक है, किस नदी से बना है?",
+  "o": ["गंगा", "गोदावरी", "ब्रह्मपुत्र", "महानदी"],
+  "e": "माजुली असम में ब्रह्मपुत्र नदी में स्थित है (उत्तर की ओर सुबनसिरी और उसकी धाराएँ हैं)। 2016 में यह भारत का पहला द्वीप ज़िला बना। बाकी नदियाँ असम से होकर नहीं बहतीं।",
+  "trick": "असम + नदी द्वीप ⇒ ब्रह्मपुत्र।"}
+}
+]
+});
