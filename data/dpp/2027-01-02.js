@@ -1,0 +1,80 @@
+RRB.dppLoaded({
+"date": "2027-01-02",
+"items": [
+{
+ "subject": "maths",
+ "topic": {"en": "Profit and loss (marked price and discount)", "hi": "लाभ-हानि (अंकित मूल्य और छूट)"},
+ "exams": ["ntpc", "gd"],
+ "label": "Rail Prep practice (PYQ pattern)",
+ "a": 1,
+ "en": {"q": "A shopkeeper marks his goods 40% above the cost price and allows a discount of 10% on the marked price. What is his profit percentage?",
+  "o": ["30%", "26%", "24%", "28%"],
+  "e": "Let the cost price be ₹100. Marked price = ₹140. Discount = 10% of 140 = ₹14, so selling price = ₹126. Profit = 126 − 100 = ₹26 on a cost of ₹100, i.e. 26%. Taking 40% − 10% = 30% is the common mistake, because the discount is on the marked price, not on the cost price.",
+  "trick": "Net % = 40 − 10 − (40 × 10)/100 = 30 − 4 = 26%."},
+ "hi": {"q": "एक दुकानदार अपने सामान पर क्रय मूल्य से 40% अधिक मूल्य अंकित करता है और अंकित मूल्य पर 10% की छूट देता है। उसका लाभ प्रतिशत क्या है?",
+  "o": ["30%", "26%", "24%", "28%"],
+  "e": "माना क्रय मूल्य ₹100 है। अंकित मूल्य = ₹140। छूट = 140 का 10% = ₹14, इसलिए विक्रय मूल्य = ₹126। लाभ = 126 − 100 = ₹26, यानी ₹100 पर 26%। 40% − 10% = 30% लेना आम गलती है, क्योंकि छूट अंकित मूल्य पर है, क्रय मूल्य पर नहीं।",
+  "trick": "कुल % = 40 − 10 − (40 × 10)/100 = 30 − 4 = 26%।"}
+},
+{
+ "subject": "reasoning",
+ "topic": {"en": "Inequalities (direct)", "hi": "असमानता (प्रत्यक्ष)"},
+ "exams": ["ntpc", "gd"],
+ "label": "Rail Prep practice (PYQ pattern)",
+ "a": 2,
+ "en": {"q": "Statement: P > Q ≥ R = S < T. Conclusions: I. P > S  II. T > R. Which conclusion(s) is/are true?",
+  "o": ["Only conclusion I is true", "Only conclusion II is true", "Both I and II are true", "Neither I nor II is true"],
+  "e": "I: P > Q ≥ R = S, so P > S (one strict '>' in the chain makes the result '>'). True. II: T > S and S = R, so T > R. True. Hence both conclusions are true.",
+  "trick": "Follow the chain between the two letters: if all signs point the same way (with at least one > or <), the conclusion is definite; '=' can be read as either side."},
+ "hi": {"q": "कथन: P > Q ≥ R = S < T. निष्कर्ष: I. P > S  II. T > R. कौन-सा/से निष्कर्ष सत्य है/हैं?",
+  "o": ["केवल निष्कर्ष I सत्य है", "केवल निष्कर्ष II सत्य है", "I और II दोनों सत्य हैं", "न तो I और न ही II सत्य है"],
+  "e": "I: P > Q ≥ R = S, इसलिए P > S (शृंखला में एक भी '>' होने पर परिणाम '>' होता है)। सत्य। II: T > S और S = R, इसलिए T > R। सत्य। अतः दोनों निष्कर्ष सत्य हैं।",
+  "trick": "दोनों अक्षरों के बीच की शृंखला देखें: सभी चिह्न एक ही दिशा में हों (कम से कम एक > या < के साथ), तो निष्कर्ष निश्चित है; '=' को किसी भी ओर पढ़ा जा सकता है।"}
+},
+{
+ "subject": "science",
+ "topic": {"en": "Biology: plant hormones (ethylene — fruit ripening)", "hi": "जीव विज्ञान: पादप हार्मोन (एथिलीन — फलों का पकना)"},
+ "exams": ["ntpc", "gd"],
+ "label": "Rail Prep practice (PYQ pattern)",
+ "a": 3,
+ "en": {"q": "Which plant hormone promotes the ripening of fruits?",
+  "o": ["Auxin", "Gibberellin", "Cytokinin", "Ethylene"],
+  "e": "Ethylene is a gaseous plant hormone that speeds up the ripening of fruits (that is why one ripe fruit makes nearby fruits ripen faster). Auxin helps cells grow longer at shoot tips, gibberellins help stems grow taller, and cytokinins promote cell division.",
+  "trick": "Ethylene = the only gaseous plant hormone = ripening."},
+ "hi": {"q": "कौन-सा पादप हार्मोन फलों के पकने को बढ़ावा देता है?",
+  "o": ["ऑक्सिन", "जिबरेलिन", "साइटोकाइनिन", "एथिलीन"],
+  "e": "एथिलीन एक गैसीय पादप हार्मोन है जो फलों के पकने की गति बढ़ाता है (इसीलिए एक पका फल आसपास के फलों को जल्दी पका देता है)। ऑक्सिन तने के सिरे पर कोशिकाओं को लंबा करने में, जिबरेलिन तने की लंबाई बढ़ाने में और साइटोकाइनिन कोशिका विभाजन में मदद करता है।",
+  "trick": "एथिलीन = एकमात्र गैसीय पादप हार्मोन = फल पकना।"}
+},
+{
+ "subject": "computer",
+ "topic": {"en": "Internet basics: email terms (CC)", "hi": "इंटरनेट की मूल बातें: ईमेल शब्द (CC)"},
+ "exams": ["ntpc"],
+ "label": "Rail Prep practice (PYQ pattern)",
+ "a": 0,
+ "en": {"q": "In an e-mail, what does 'CC' stand for?",
+  "o": ["Carbon Copy", "Copy Content", "Common Copy", "Central Copy"],
+  "e": "CC means Carbon Copy: a copy of the e-mail goes to these people, and all recipients can see their addresses. BCC means Blind Carbon Copy: those addresses are hidden from the other recipients.",
+  "trick": "CC = Carbon Copy (visible); BCC = Blind Carbon Copy (hidden)."},
+ "hi": {"q": "ई-मेल में 'CC' का पूरा नाम क्या है?",
+  "o": ["Carbon Copy", "Copy Content", "Common Copy", "Central Copy"],
+  "e": "CC का अर्थ है Carbon Copy (कार्बन कॉपी): ई-मेल की एक प्रति इन लोगों को जाती है और सभी प्राप्तकर्ता उनके पते देख सकते हैं। BCC का अर्थ है Blind Carbon Copy: इनके पते बाकी प्राप्तकर्ताओं से छिपे रहते हैं।",
+  "trick": "CC = Carbon Copy (दिखता है); BCC = Blind Carbon Copy (छिपा रहता है)।"}
+},
+{
+ "subject": "economy",
+ "topic": {"en": "Public finance: fiscal deficit", "hi": "लोक वित्त: राजकोषीय घाटा"},
+ "exams": ["ntpc", "gd"],
+ "label": "Rail Prep practice (PYQ pattern)",
+ "a": 1,
+ "en": {"q": "In the Union Budget, fiscal deficit is equal to:",
+  "o": ["Total expenditure − Revenue receipts", "Total expenditure − Total receipts excluding borrowings", "Revenue expenditure − Revenue receipts", "Fiscal deficit − Interest payments"],
+  "e": "Fiscal deficit = total expenditure − total receipts other than borrowings; it shows how much the government must borrow in a year. Revenue expenditure − revenue receipts is the revenue deficit, and fiscal deficit − interest payments is the primary deficit. Total expenditure − revenue receipts leaves out non-debt capital receipts such as loan recoveries and disinvestment, so it is not the fiscal deficit.",
+  "trick": "Fiscal deficit = the government's borrowing requirement."},
+ "hi": {"q": "केंद्रीय बजट में राजकोषीय घाटा (Fiscal deficit) किसके बराबर होता है?",
+  "o": ["कुल व्यय − राजस्व प्राप्तियाँ", "कुल व्यय − उधार को छोड़कर कुल प्राप्तियाँ", "राजस्व व्यय − राजस्व प्राप्तियाँ", "राजकोषीय घाटा − ब्याज भुगतान"],
+  "e": "राजकोषीय घाटा = कुल व्यय − उधार के अलावा कुल प्राप्तियाँ; यह बताता है कि सरकार को एक वर्ष में कितना उधार लेना होगा। राजस्व व्यय − राजस्व प्राप्तियाँ राजस्व घाटा है और राजकोषीय घाटा − ब्याज भुगतान प्राथमिक घाटा है। कुल व्यय − राजस्व प्राप्तियाँ में ऋण वसूली और विनिवेश जैसी गैर-ऋण पूंजी प्राप्तियाँ छूट जाती हैं, इसलिए यह राजकोषीय घाटा नहीं है।",
+  "trick": "राजकोषीय घाटा = सरकार की उधार की ज़रूरत।"}
+}
+]
+});
